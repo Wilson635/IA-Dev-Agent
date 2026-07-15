@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "ArchiTech"
+version = "1.0.0"
+id = "artifacts/architech-agent"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22818
+
+[services.development]
+run = "pnpm --filter @workspace/architech-agent run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/architech-agent", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/architech-agent/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22818"
+BASE_PATH = "/"
